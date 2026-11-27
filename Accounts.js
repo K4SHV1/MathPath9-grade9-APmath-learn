@@ -259,7 +259,7 @@ async function loadCloudProgress(user) {
     if (event.target === overlay) closeDialog();
   });
 
-  overlay.querySelector('#mpAccountGuest')
+overlay.querySelector('#mpAccountGuest')
     .addEventListener('click', async () => {
 
       if (supabase && activeUser) {
@@ -271,6 +271,10 @@ async function loadCloudProgress(user) {
         }
 
         updateAccountUI(null);
+      }
+
+      if (typeof window.resetMathPathGuestState === 'function') {
+        window.resetMathPathGuestState();
       }
 
       closeDialog();
