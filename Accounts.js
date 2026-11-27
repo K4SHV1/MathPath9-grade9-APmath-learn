@@ -33,7 +33,7 @@ const styleElement = document.createElement('style');
 styleElement.textContent = styles;
 document.head.appendChild(styleElement);
 
-const topbar = document.querySelector('.topbar');
+const topbar = document.querySelector('.sidebar');
 
 if (!topbar) {
   console.error('MathPath 9 accounts: Could not find .topbar.');
