@@ -2487,6 +2487,10 @@ function saveState() {
     );
 
     updateDashboard();
+
+     if (window.queueMathPathCloudSave) {
+        window.queueMathPathCloudSave(state);
+    }
 }
 
 
@@ -3958,6 +3962,8 @@ initialize();
 
 </script>
 
+<script type="module" src="accounts.js"></script>
+    
 </body>
 </html>
 
