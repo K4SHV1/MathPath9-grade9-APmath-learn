@@ -2499,6 +2499,23 @@ window.applyMathPathState = function(progress) {
     renderUnits();
 };
     
+    window.resetMathPathGuestState = function() {
+    state = {
+        xp: 0,
+        lessonsCompleted: [],
+        badges: [],
+        streak: 0,
+        lastVisit: null,
+        dark: false
+    };
+
+    document.body.classList.remove("dark");
+
+    checkBadges();
+    updateDashboard();
+    renderUnits();
+};
+    
 /* =========================================
    SAVE
 ========================================= */
