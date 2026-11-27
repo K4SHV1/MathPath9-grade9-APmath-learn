@@ -370,7 +370,11 @@ overlay.querySelector('#mpAccountGuest')
     }
 
     updateAccountUI(null);
-  });
+
+    if (typeof window.resetMathPathGuestState === 'function') {
+      window.resetMathPathGuestState();
+    }
+});
 
   (async () => {
     if (!await ensureConfigured()) return;
