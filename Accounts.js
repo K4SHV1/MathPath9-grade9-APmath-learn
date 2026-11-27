@@ -209,7 +209,7 @@ if (!topbar) {
     }
   }
 
-  async function loadCloudProgress(user) {
+async function loadCloudProgress(user) {
     const { data, error } = await supabase
       .from('user_progress')
       .select('progress')
@@ -218,30 +218,27 @@ if (!topbar) {
 
     if (error) throw error;
 
-    const merged = mergeProgress(
-      getLocalState(),
-      data?.progress || {}
-    );
+    const progress = data?.progress || {
+      xp: 0,
+      lessonsCompleted: [],
+      badges: [],
+      streak: 0,
+      lastVisit: null,
+      dark: false
+    };
 
     applyingCloudState = true;
 
     try {
       if (typeof window.applyMathPathState === 'function') {
-        window.applyMathPathState(merged);
-      } else {
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify(merged)
-        );
-
-        setMessage('Progress was downloaded. Refresh the page to display it.');
+        window.applyMathPathState(progress);
       }
     } finally {
       applyingCloudState = false;
     }
 
-    await saveCloudProgress(merged);
-  }
+    await saveCloudProgress(progress);
+}
 
   window.queueMathPathCloudSave = (progress) => {
     if (!activeUser || applyingCloudState) return;
